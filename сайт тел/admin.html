@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ — каталог AMob</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-page">
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="AMob">
+        <span class="logo__circle">
+          <img class="logo__img" src="images/logo-amob.png" alt="" width="96" height="96" decoding="async" />
+        </span>
+      </a>
+      <nav class="nav" aria-label="Меню">
+        <a href="index.html">На сайт</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main container">
+    <h1 class="admin-title">Админ-панель: карточки каталога</h1>
+    <p class="admin-lead">
+      Изменения сохраняются в браузере (localStorage) и сразу видны на главной. Фото: вставьте ссылку (https://…) или загрузите файл — для больших снимков лучше URL, иначе может не хватить квоты хранилища.
+    </p>
+
+    <div class="admin-toolbar">
+      <button type="button" class="btn btn--primary" id="btnAdd">+ Добавить карточку</button>
+      <button type="button" class="btn btn--ghost" id="btnSave">Сохранить всё</button>
+      <button type="button" class="btn btn--ghost admin-btn--danger" id="btnReset">Сброс к списку по умолчанию</button>
+    </div>
+    <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Бренд</th>
+            <th>Название</th>
+            <th>Кратко</th>
+            <th>Подробные характеристики</th>
+            <th>Теги фильтра</th>
+            <th>Цена (₽)</th>
+            <th>Фото</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="adminRows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Локальная админка без пароля — не публикуйте ссылку на этот файл в открытом доступе.</p>
+    </div>
+  </footer>
+
+  <script src="catalog-store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

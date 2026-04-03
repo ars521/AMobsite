@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оформление заказа — AMob</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="AMob">
+        <span class="logo__circle">
+          <img class="logo__img" src="images/logo-amob.png" alt="" width="96" height="96" decoding="async" />
+        </span>
+      </a>
+      <nav class="nav" aria-label="Меню">
+        <a href="index.html">В каталог</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="checkout-main container">
+    <div id="checkoutEmpty" class="checkout-empty" hidden>
+      <h1>Корзина пуста</h1>
+      <p>Добавьте товары в корзину на главной странице, затем снова нажмите «Оформить заказ».</p>
+      <a class="btn btn--primary" href="index.html">Перейти в каталог</a>
+    </div>
+
+    <div id="checkoutFlow">
+      <h1 class="checkout-page-title">Оформление заказа</h1>
+      <p class="checkout-intro">Укажите данные для доставки и способ оплаты. Оплата картой на этой странице — <strong>демонстрация</strong> (данные карты никуда не передаются).</p>
+
+      <div class="checkout-grid">
+        <section class="checkout-summary card-like" aria-labelledby="sumTitle">
+          <h2 id="sumTitle" class="checkout-h2">Ваш заказ</h2>
+          <ul class="checkout-lines" id="checkoutLines"></ul>
+          <p class="checkout-total-row">Итого: <strong id="checkoutTotal">0 ₽</strong></p>
+        </section>
+
+        <form class="checkout-form card-like" id="orderForm" novalidate>
+          <h2 class="checkout-h2">Доставка</h2>
+          <label class="field">
+            <span>Имя и фамилия</span>
+            <input type="text" name="customerName" required autocomplete="name" placeholder="Иван Иванов" />
+          </label>
+          <label class="field">
+            <span>Телефон</span>
+            <input type="tel" name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00" />
+          </label>
+          <label class="field">
+            <span>Город</span>
+            <input type="text" name="city" required autocomplete="address-level2" placeholder="Москва" />
+          </label>
+          <label class="field">
+            <span>Адрес доставки</span>
+            <textarea name="address" rows="3" required autocomplete="street-address" placeholder="Улица, дом, квартира, подъезд, домофон"></textarea>
+          </label>
+          <label class="field">
+            <span>Комментарий курьеру (необязательно)</span>
+            <textarea name="comment" rows="2" placeholder="Время доставки, пожелания"></textarea>
+          </label>
+
+          <h2 class="checkout-h2 checkout-h2--spaced">Оплата</h2>
+          <fieldset class="pay-fieldset">
+            <legend class="visually-hidden">Способ оплаты</legend>
+            <label class="pay-option">
+              <input type="radio" name="payment" value="card" checked />
+              <span>Банковская карта онлайн (демо)</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payment" value="cash" />
+              <span>Наличными курьеру</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payment" value="transfer" />
+              <span>Перевод по реквизитам (счёт для юрлиц / СБП)</span>
+            </label>
+          </fieldset>
+
+          <div class="card-demo" id="cardDemoBlock" aria-labelledby="cardDemoTitle">
+            <p id="cardDemoTitle" class="card-demo__warn">Демо-форма: не вводите реальные данные карты.</p>
+            <label class="field">
+              <span>Номер карты</span>
+              <input type="text" name="cardNumber" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="19" />
+            </label>
+            <div class="card-row">
+              <label class="field">
+                <span>Срок</span>
+                <input type="text" name="cardExpiry" autocomplete="off" placeholder="ММ/ГГ" maxlength="5" />
+              </label>
+              <label class="field">
+                <span>CVV</span>
+                <input type="text" name="cardCvv" autocomplete="off" placeholder="000" maxlength="4" />
+              </label>
+            </div>
+          </div>
+
+          <p class="checkout-error" id="checkoutError" role="alert" aria-live="assertive"></p>
+          <button type="submit" class="btn btn--primary btn--block checkout-submit" id="submitOrder">Подтвердить заказ</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="checkoutSuccess" class="checkout-success card-like" hidden>
+      <h1 class="checkout-success__title">Заказ принят</h1>
+      <p class="checkout-success__text">Спасибо! Мы свяжемся с вами по телефону для подтверждения. Номер заказа: <strong id="orderIdDisplay"></strong></p>
+      <p class="checkout-success__note">В демо-режиме заказ сохранён только в браузере (localStorage). Для реальных продаж подключите платёжный шлюз и сервер.</p>
+      <a class="btn btn--primary" href="index.html">Вернуться в магазин</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 AMob</p>
+    </div>
+  </footer>
+
+  <script src="catalog-store.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

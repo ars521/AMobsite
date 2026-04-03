@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMob — смартфоны, планшеты и техника</title>
+  <meta name="description" content="AMob: доставка, гарантия, выгодные цены на технику." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#" aria-label="AMob — на главную">
+        <span class="logo__circle">
+          <img class="logo__img" src="images/logo-amob.png" alt="" width="96" height="96" decoding="async" />
+        </span>
+      </a>
+      <nav class="nav" aria-label="Основное меню">
+        <a href="#catalog">Каталог</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#contacts">Контакты</a>
+        <a
+          href="https://www.avito.ru/brands/i97691747/all/bytovaya_elektronika?src=search_seller_info&iid=8032851384&sellerId=ad782c2649b3081432781a0de7ddd223"
+          class="nav__avito"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Магазин на Авито</a>
+        <a href="admin.html" class="nav__admin">Админ</a>
+      </nav>
+      <button type="button" class="cart-btn" id="cartToggle" aria-expanded="false" aria-controls="cartPanel">
+        Корзина <span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero--video" aria-label="Главный баннер">
+      <div class="hero__video-wrap" aria-hidden="true">
+        <video
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source src="video/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__video-scrim"></div>
+      </div>
+      <div class="container hero__content">
+        <div class="hero__text hero__text--on-video">
+          <h1 class="hero__title">
+            Больше, чем гаджет.<br />
+            <span class="hero__title-sub">Твой спутник в ритме современной жизни.</span>
+          </h1>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#catalog">Смотреть каталог</a>
+            <a class="btn btn--ghost hero__btn-ghost" href="#contacts">Связаться</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section__head section__head--catalog">
+          <h2 class="section__title">Каталог</h2>
+          <div class="catalog-filters" id="catalogFilters">
+            <div class="filters" id="filterBar" role="group" aria-label="Фильтр по бренду"></div>
+            <div class="filter-price-row" role="group" aria-label="Фильтр по цене">
+              <span class="filter-price-label">Цена, ₽</span>
+              <label class="filter-price-field"
+                >от <input type="number" id="priceMin" min="0" step="100" placeholder="0" inputmode="numeric"
+              /></label>
+              <label class="filter-price-field"
+                >до <input type="number" id="priceMax" min="0" step="100" placeholder="∞" inputmode="numeric"
+              /></label>
+              <button type="button" class="btn btn--ghost btn--sm" id="priceApply">Применить цену</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="filterResetAll">Сбросить фильтры</button>
+            </div>
+            <div class="filter-tags-block">
+              <span class="filter-tags-label">Характеристики</span>
+              <div class="filter-tags" id="tagFilterBar" role="group" aria-label="Фильтр по тегам"></div>
+              <p class="filter-tags-hint">Можно выбрать несколько — покажем товары, у которых есть любой из выбранных тегов.</p>
+            </div>
+          </div>
+        </div>
+        <div class="products" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="delivery">
+      <div class="container features">
+        <article class="feature">
+          <span class="feature__icon" aria-hidden="true">📦</span>
+          <h3 class="feature__title">Доставка 1–3 дня</h3>
+          <p>Курьером или в пункт выдачи — как удобнее. Отслеживание в личном кабинете.</p>
+        </article>
+        <article class="feature">
+          <span class="feature__icon" aria-hidden="true">🛡️</span>
+          <h3 class="feature__title">Гарантия и чек</h3>
+          <p>Розничная продажа, телефоны с официальной гарантией производителя.</p>
+        </article>
+        <article class="feature">
+          <span class="feature__icon" aria-hidden="true">💳</span>
+          <h3 class="feature__title">Рассрочка 0%</h3>
+          <p>Партнёрские банки, быстрое одобрение онлайн — без переплат.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container contact">
+        <div>
+          <h2 class="section__title">Контакты</h2>
+          <p class="contact__text">Звоните или пишите — подскажем по наличию и акциям.</p>
+          <ul class="contact__list">
+            <li><strong>Телефон:</strong> <a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+            <li><strong>E-mail:</strong> <a href="mailto:AMobAMob@rambler.ru">AMobAMob@rambler.ru</a></li>
+            <li><strong>Адрес:</strong> Москва, пр-т Мира, 1 (витринный офис)</li>
+          </ul>
+        </div>
+        <form class="contact-form" id="leadForm">
+          <label class="field">
+            <span>Имя</span>
+            <input type="text" name="name" required autocomplete="name" placeholder="Как к вам обращаться" />
+          </label>
+          <label class="field">
+            <span>Телефон</span>
+            <input type="tel" name="phone" required autocomplete="tel" placeholder="+7 …" />
+          </label>
+          <label class="field">
+            <span>Сообщение</span>
+            <textarea name="message" rows="3" placeholder="Модель, бюджет или вопрос"></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Отправить заявку</button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 AMob</p>
+      <p>
+        <a
+          href="https://www.avito.ru/brands/i97691747/all/bytovaya_elektronika?src=search_seller_info&iid=8032851384&sellerId=ad782c2649b3081432781a0de7ddd223"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Магазин на Авито</a>
+        · <a href="#">Политика конфиденциальности</a>
+      </p>
+    </div>
+  </footer>
+
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true" aria-label="Корзина">
+    <div class="cart-panel__head">
+      <h2>Корзина</h2>
+      <button type="button" class="icon-btn" id="cartClose" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div class="cart-panel__body" id="cartItems"></div>
+    <div class="cart-panel__foot">
+      <p class="cart-total">Итого: <strong id="cartTotal">0 ₽</strong></p>
+      <button type="button" class="btn btn--primary btn--block" id="checkoutBtn">Оформить заказ</button>
+    </div>
+  </aside>
+  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+
+  <div class="ai-chat" id="aiChat">
+    <button type="button" class="ai-chat__fab" id="aiChatToggle" aria-expanded="false" aria-controls="aiChatPanel">
+      Помощник
+    </button>
+    <div class="ai-chat__panel" id="aiChatPanel" aria-hidden="true" role="dialog" aria-label="Помощник по подбору">
+      <div class="ai-chat__head">
+        <h2 class="ai-chat__title">Помощник AMob</h2>
+        <button type="button" class="icon-btn" id="aiChatClose" aria-label="Закрыть">×</button>
+      </div>
+      <p class="ai-chat__disclaimer">
+        Подбор по каталогу на сайте (без внешнего ИИ). Опишите бюджет и пожелания — предложу модели из витрины.
+      </p>
+      <div class="ai-chat__messages" id="aiChatMessages"></div>
+      <form class="ai-chat__form" id="aiChatForm">
+        <label class="visually-hidden" for="aiChatInput">Ваш запрос</label>
+        <input type="text" id="aiChatInput" class="ai-chat__input" placeholder="Например: недорогой телефон с 5G" autocomplete="off" />
+        <button type="submit" class="btn btn--primary ai-chat__send">Отправить</button>
+      </form>
+    </div>
+    <div class="ai-chat__backdrop" id="aiChatBackdrop" hidden></div>
+  </div>
+
+  <script src="catalog-store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
